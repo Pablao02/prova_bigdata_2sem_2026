@@ -77,3 +77,5 @@ Uma entrada para cada decisão abaixo, com os mesmos campos:
 - Escolha das tabelas gold
 - Tipo e número de workers do job
 - Organização física dos dados comparada no Athena
+- **PySpark:** usa o 3.5.1 da imagem-base; o build não o reinstala (wheel acima de 100 MB).
+- **Spark sem rede:** SPARK_LOCAL_IP e SPARK_LOCAL_HOSTNAME apontam para a máquina local, para rodar com --network=none.
