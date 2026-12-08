@@ -104,7 +104,7 @@ def main():
         saida.unlink(missing_ok=True)  # uma falha não deixa um resumo antigo
         resumo = rodar(brutos, saida.parent)
         saida.write_text(
-            json.dumps(resumo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            json.dumps(resumo, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
     except ErroPipeline as erro:
         sys.exit(f"ERRO: {erro}")

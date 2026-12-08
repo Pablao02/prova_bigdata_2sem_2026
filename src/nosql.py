@@ -126,7 +126,7 @@ def main():
     saida.parent.mkdir(parents=True, exist_ok=True)
     with saida.open("w", encoding="utf-8") as arquivo:
         # contagens já vem ordenada, e o dict preserva a ordem de inserção
-        json.dump(dict(contagens), arquivo, ensure_ascii=False, indent=2)
+        json.dump(dict(contagens), arquivo, ensure_ascii=False, indent=2, sort_keys=True)
 
 
 if __name__ == "__main__":

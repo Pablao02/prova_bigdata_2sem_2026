@@ -30,3 +30,4 @@ credentials
 *.key
 
 .DS_Store
+saida/
