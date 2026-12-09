@@ -16,7 +16,6 @@ aws-lab/data/
 
 # Terraform e credenciais (nunca versionar)
 .terraform/
-.terraform.lock.hcl
 *.tfstate
 *.tfstate.*
 *.tfplan

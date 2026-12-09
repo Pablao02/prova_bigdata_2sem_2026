@@ -1,0 +1,2 @@
+bucket_name   = "SEU-BUCKET-UNICO"
+create_bucket = true

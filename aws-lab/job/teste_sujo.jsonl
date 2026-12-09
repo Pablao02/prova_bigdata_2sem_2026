@@ -1,0 +1,6 @@
+{"event_id": "t1", "user_id": 1, "product_id": 2000, "event_type": "purchase", "price": 10.5, "ts": 1704067200}
+{"event_id": "t1", "user_id": 1, "product_id": 2000, "event_type": "purchase", "price": 10.5, "ts": 1704067200}
+{"event_id": "t2", "user_id": 1, "product_id": 2000, "event_type": "refund", "price": 10.5, "ts": 1704067200}
+{"event_id": "t3", "user_id": 1, "product_id": 2000, "event_type": "view", "price": -1, "ts": 1704067200}
+{"event_id": "t4", "user_id": null, "product_id": 2000, "event_type": "view", "price": 10.5, "ts": 1704067200}
+{"event_id": "t5", quebrado
