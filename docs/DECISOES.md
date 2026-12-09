@@ -1,4 +1,4 @@
-﻿# Decisões técnicas
+# Decisões técnicas
 
 ## wordcount
 - **Problema:** contar a frequência das palavras dos títulos, mostrando as fases do MapReduce.
@@ -90,10 +90,51 @@
 
 
 ## Nuvem (AWS)
-Uma entrada para cada decisão abaixo, com os mesmos campos:
-- Alternativa ao recurso bloqueado para criar o bucket
-- Definição e propósito de cada camada (`raw`, `silver`, `gold`)
-- Regras de validação da silver e tratamento dos rejeitados
-- Escolha das tabelas gold
-- Tipo e número de workers do job
-- Organização física dos dados comparada no Athena
+
+### Alternativa ao recurso bloqueado para criar o bucket
+- **Problema:** uma service control policy nega `s3:GetBucketObjectLockConfiguration`, e o `aws_s3_bucket` do Terraform falha ao ler o bucket.
+- **Escolha:** bucket gerenciado pela AWS CLI, com `create_bucket = false` no Terraform.
+- **Alternativas consideradas:** repetir o `apply` ou criar tudo pelo console.
+- **Por que a escolha:** a negação é explícita e repetir não a remove. O restante continua em código.
+- **Limitações e riscos:** o bucket e o bloqueio público ficam fora do estado e precisam ser removidos à parte.
+- **O que mudaria em outro cenário:** sem a restrição, o Terraform gerenciaria o bucket.
+
+### Camadas raw, silver e gold
+- **Problema:** separar o dado original do dado confiável e do dado de consumo.
+- **Escolha:** raw sem alteração, silver validada em Parquet e gold agregada.
+- **Alternativas consideradas:** transformar direto da raw para as agregações.
+- **Por que a escolha:** permite reprocessar a partir da origem e auditar rejeitados. A soma de compras foi 1816,26 na raw e na silver.
+- **Limitações e riscos:** armazena os dados mais de uma vez, e cada execução sobrescreve silver e gold.
+- **O que mudaria em outro cenário:** com cargas diárias, processaria só as partições novas.
+
+### Validação da silver e rejeitados
+- **Problema:** impedir que registros inválidos ou repetidos alterem as métricas.
+- **Escolha:** seis regras, com quarentena e um motivo por registro.
+- **Alternativas consideradas:** descartar os inválidos ou interromper o job no primeiro erro.
+- **Por que a escolha:** o job continua e o rejeitado pode ser investigado.
+- **Limitações e riscos:** só o primeiro motivo é registrado, e a quarentena não gera alerta.
+- **O que mudaria em outro cenário:** com contrato de qualidade, o job falharia acima de um limite de rejeição.
+
+### Tabelas gold
+- **Problema:** responder quanto cada categoria vende e onde os usuários desistem.
+- **Escolha:** `receita_por_categoria` e `funil_por_categoria`.
+- **Alternativas consideradas:** receita por usuário.
+- **Por que a escolha:** a primeira permite conferir com o SQL local, e a segunda compara visualizações, carrinhos e compras sem expor usuários.
+- **Limitações e riscos:** contagens agregadas não acompanham o percurso de cada usuário.
+- **O que mudaria em outro cenário:** para recomendação, criaria uma tabela por usuário, com cuidados da LGPD.
+
+### Tipo e número de workers
+- **Problema:** executar o job com o menor custo razoável.
+- **Escolha:** 2 workers G.1X, timeout de 30 minutos e sem repetição automática.
+- **Alternativas consideradas:** mais workers ou G.2X.
+- **Por que a escolha:** 2 é o mínimo para um job Spark, e a amostra tem 60 eventos.
+- **Limitações e riscos:** não foi testado com volume grande.
+- **O que mudaria em outro cenário:** aumentaria os workers conforme o tempo medido.
+
+### Organização física comparada no Athena
+- **Problema:** reduzir os bytes lidos por consulta.
+- **Escolha:** Parquet particionado por `dt`.
+- **Alternativas consideradas:** JSON sem partição.
+- **Por que a escolha:** a mesma soma leu 540 bytes no Parquet e 7.790 no JSON.
+- **Limitações e riscos:** o tempo foi de 694 ms contra 494 ms, e há só uma partição. Muitas partições pequenas pioram o desempenho.
+- **O que mudaria em outro cenário:** com poucos dados por dia, particionaria por mês.

@@ -1,4 +1,4 @@
-﻿# Planejamento: MercadoFacil
+# Planejamento: MercadoFacil
 
 ## Problema
 
@@ -15,7 +15,7 @@ A MercadoFacil gera eventos de navegação e compra, um catálogo de produtos e 
 ## Arquitetura
 
 - **Local (implementada):** arquivos de entrada, estágios em `src/` executados pelo `run.sh` dentro do Docker, resultados em `saida/` e consulta pela API.
-- **Nuvem (planejada):** dados brutos na camada raw, validação na silver, agregações na gold com job Glue, consultas no Athena e infraestrutura em Terraform.
+- **Nuvem (executada no Learner Lab):** dados brutos na camada raw, validação na silver, agregações na gold com job Glue, consultas no Athena e infraestrutura em Terraform.
 
 ## Ferramentas
 
@@ -27,7 +27,7 @@ A MercadoFacil gera eventos de navegação e compra, um catálogo de produtos e 
 | scikit-learn | Machine Learning |
 | pytest | testes |
 | Docker | ambiente reprodutível e execução offline |
-| Terraform, Glue e Athena | etapa de nuvem (planejada) |
+| Terraform, Glue e Athena | etapa de nuvem |
 
 ## Riscos
 
@@ -44,13 +44,13 @@ A MercadoFacil gera eventos de navegação e compra, um catálogo de produtos e 
 |---|---|---|
 | Estágios locais, Docker e API | 06 a 08/12 | concluída |
 | Documentação | 08 a 09/12 | em andamento |
-| Nuvem (AWS) | 09/12 | pendente |
+| Nuvem (AWS) | 09/12 | concluída |
 | Entrega e Pull Request | 09/12 | pendente |
 
 
 ## Diagrama de arquitetura
 
-Fluxo dos dados da entrada até os resultados locais, e a arquitetura planejada para a AWS.
+Fluxo dos dados da entrada até os resultados locais, e a arquitetura executada na AWS.
 
 ![Arquitetura do projeto](img/arquitetura.png)
 
