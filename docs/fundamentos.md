@@ -2,8 +2,8 @@
 
 ## 1. Os 3 Vs
 
-- **Volume:** a amostra local contém 1.000 eventos em `events.jsonl` (cerca de 0,12 MiB). Os sete arquivos do conjunto somam cerca de 0,21 MiB. Nesse porte, uma única máquina é suficiente. O processamento distribuído passa a ser vantajoso quando o volume, o tempo de processamento ou os requisitos de disponibilidade ultrapassam o que ela atende.
-- **Velocidade:** eventos de uma loja virtual são gerados continuamente, com picos em promoções. O estágio `stream` trata esse aspecto com Spark Structured Streaming: a entrada é dividida em partes de até 1.000 linhas, processadas uma por micro-lote (`maxFilesPerTrigger = 1`), com contagens acumuladas. Na amostra de 1.000 eventos, isso resulta em um único micro-lote. O modo `availableNow=True` processa os arquivos disponíveis e encerra, portanto não é um consumo permanente em tempo real.
+- **Volume:** a amostra do pipeline (`data/amostra`) contém 60 eventos, 10 produtos e 15 avaliações. Também foi gerado um conjunto de teste com 1.000 eventos (cerca de 0,12 MiB), em sete arquivos que somam cerca de 0,21 MiB. Nesse porte, uma única máquina é suficiente. O processamento distribuído passa a ser vantajoso quando o volume, o tempo de processamento ou os requisitos de disponibilidade ultrapassam o que ela atende.
+- **Velocidade:** eventos de uma loja virtual são gerados continuamente, com picos em promoções. O estágio `stream` trata esse aspecto com Spark Structured Streaming: a entrada é dividida em partes de até 1.000 linhas, processadas uma por micro-lote (`maxFilesPerTrigger = 1`), com contagens acumuladas. Na amostra de 60 eventos, isso resulta em um único micro-lote. O modo `availableNow=True` processa os arquivos disponíveis e encerra, portanto não é um consumo permanente em tempo real.
 - **Variedade:** há eventos e avaliações em JSONL (`events.jsonl`, `reviews.jsonl`), catálogo em JSON (`products.json`), Parquet para eventos, produtos e atributos do modelo, e CSV para resultados como receita por categoria e contagem de eventos. O texto das avaliações exige tratamento próprio no estágio de NLP.
 
 ## 2. Escalabilidade
@@ -33,7 +33,7 @@ Identificadores de usuário e históricos de compra ligados a uma pessoa são da
 ## 5. Limitações
 
 - A solução foi testada localmente, em container, o que não demonstra desempenho em um cluster.
-- A amostra tem 1.000 eventos e 250 avaliações, o que reduz a representatividade e limita a generalização do modelo de Machine Learning.
+- A amostra tem 60 eventos e 15 avaliações, o que reduz a representatividade e limita a generalização do modelo de Machine Learning.
 - No NLP, o vocabulário de sentimentos é limitado e pode falhar com ironia, contexto, negações e expressões ambíguas.
 - A API carrega os dados na inicialização, então mudanças nos arquivos exigem reiniciá-la. Ela não tem autenticação e escuta em `0.0.0.0` (porta padrão 8000), então quem alcançar essa porta pode ler os dados.
 - Na tentativa de geração em escala, o ambiente Docker/WSL consumiu muito disco e o processamento foi interrompido.

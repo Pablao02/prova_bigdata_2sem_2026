@@ -12,7 +12,7 @@
 - **Problema:** contar eventos por tipo, tratando a entrada como um fluxo.
 - **Escolha:** Spark Structured Streaming sobre arquivos de até 1.000 linhas, um por micro-lote, modo `complete` e gatilho `availableNow`.
 - **Alternativas consideradas:** leitura em lote com `groupBy`, ou um consumidor de Kafka.
-- **Por que a escolha:** usa a API de streaming sem exigir um broker, o que permite rodar sem rede e terminar sozinho. Os 1.000 eventos da amostra formam um único micro-lote.
+- **Por que a escolha:** usa a API de streaming sem exigir um broker, o que permite rodar sem rede e terminar sozinho. Os 60 eventos da amostra formam um único micro-lote.
 - **Limitações e riscos:** não consome eventos continuamente. O checkpoint é temporário, então não há retomada após falha. JSON inválido interrompe a execução.
 - **O que mudaria em outro cenário:** com eventos chegando em tempo real, usaria Kafka ou Kinesis, checkpoint persistente e janelas com watermark.
 
@@ -37,7 +37,7 @@
 - **Escolha:** Spark SQL sobre Parquet, com `JOIN` por `product_id`, filtro de `purchase` e soma em `DECIMAL`.
 - **Alternativas consideradas:** API DataFrame ou pandas.
 - **Por que a escolha:** a regra fica legível em uma única consulta, o Parquet permite ler só as colunas usadas e `DECIMAL` evita erro de arredondamento.
-- **Limitações e riscos:** o `JOIN` interno descarta compras de produtos ausentes no catálogo, sem avisar. Para 1.000 eventos, o custo de iniciar o Spark é maior que o necessário.
+- **Limitações e riscos:** o `JOIN` interno descarta compras de produtos ausentes no catálogo, sem avisar. Para 60 eventos, o custo de iniciar o Spark é maior que o necessário.
 - **O que mudaria em outro cenário:** com muitos dados, particionaria os eventos por data. Só com dados pequenos, usaria pandas.
 
 ## ML
@@ -49,7 +49,7 @@
 - **O que mudaria em outro cenário:** com mais dados e classes desbalanceadas, usaria validação cruzada, precision, recall e limite de profundidade.
 
 ## NLP
-- **Problema:** classificar o sentimento das 250 avaliações e contar seus tokens.
+- **Problema:** classificar o sentimento das 15 avaliações e contar seus tokens.
 - **Escolha:** léxico de palavras positivas e negativas, comparando as ocorrências.
 - **Alternativas consideradas:** classificador treinado ou modelo de linguagem pré-treinado.
 - **Por que a escolha:** roda offline, sem dados rotulados para treino, e cada resultado pode ser explicado pelas palavras encontradas.
