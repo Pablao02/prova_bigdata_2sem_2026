@@ -1,0 +1,5 @@
+.git
+saida/
+aws-lab/data/
+**/__pycache__
+**/*.bak
