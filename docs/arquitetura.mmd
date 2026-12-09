@@ -1,0 +1,32 @@
+%% MercadoFacil - arquitetura do projeto
+flowchart TB
+    E["Entrada de dados<br/>eventos, produtos e avaliações<br/>JSONL, JSON e Parquet"]
+
+    subgraph LOCAL["Pipeline local - implementado"]
+        P["Docker offline, run.sh, Python e Spark<br/>streaming, NoSQL, RDD, SQL, ML, NLP e DW"]
+        S["Resultados em saida/<br/>CSV e JSON"]
+        A["API<br/>consultas de leitura"]
+        V["Visualizações<br/>gráficos em docs/img"]
+        P --> S
+        S --> A
+        S --> V
+    end
+
+    subgraph AWS["AWS - planejada, não executada"]
+        R["S3 Raw<br/>dados brutos"]
+        SI["S3 Silver<br/>dados validados"]
+        Q["Quarentena<br/>rejeitados com motivo"]
+        G["S3 Gold<br/>agregações"]
+        AT["Athena<br/>consultas"]
+        R -->|job Glue| SI
+        R -->|job Glue| Q
+        SI -->|job Glue| G
+        G -->|crawler e catálogo| AT
+    end
+
+    E --> P
+    E -.-> R
+    T["Terraform<br/>infraestrutura"] -.-> AWS
+
+    classDef planejado stroke-dasharray: 5 5
+    class R,SI,Q,G,AT,T planejado

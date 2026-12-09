@@ -47,3 +47,11 @@ A MercadoFacil gera eventos de navegação e compra, um catálogo de produtos e 
 | Nuvem (AWS) | 09/12 | pendente |
 | Entrega e Pull Request | 09/12 | pendente |
 
+
+## Diagrama de arquitetura
+
+Fluxo dos dados da entrada até os resultados locais, e a arquitetura planejada para a AWS.
+
+![Arquitetura do projeto](img/arquitetura.png)
+
+Arquivo editável: `arquitetura.mmd`
